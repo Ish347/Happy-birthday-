@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday My Wifu ❤️</title><style>
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#ff758c,#ff7eb3);color:white;text-align:center;overflow-x:hidden}
+
+.page{display:none;min-height:100vh;justify-content:center;align-items:center;flex-direction:column;padding:40px}
+.page.active{display:flex}
+
+h1{font-size:3em;margin-bottom:15px}
+p{font-size:1.3em;max-width:750px;line-height:1.6}
+
+button{margin-top:30px;padding:14px 28px;font-size:18px;border:none;border-radius:10px;background:white;color:#ff4f81;cursor:pointer;box-shadow:0 5px 15px rgba(0,0,0,0.2)}
+button:hover{transform:scale(1.05)}
+
+/* falling hearts */
+.heart{position:fixed;top:-10px;font-size:20px;animation:fall linear forwards}
+@keyframes fall{0%{transform:translateY(-10vh)}100%{transform:translateY(110vh)}}
+
+/* confetti */
+.confetti{position:fixed;width:8px;height:8px;animation:confettiFall 3s linear forwards}
+@keyframes confettiFall{0%{transform:translateY(-10vh) rotate(0deg)}100%{transform:translateY(110vh) rotate(720deg)}}
+
+/* heart explosion */
+.explode{position:fixed;font-size:22px;animation:explode 1s ease-out forwards}
+@keyframes explode{0%{transform:scale(1);opacity:1}100%{transform:translateY(-120px) scale(2);opacity:0}}
+
+.photo{margin-top:25px;width:220px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,0.4)}
+
+/* typing text */
+#typing{font-size:2.4em;font-weight:bold;max-width:800px}
+
+</style></head><body><audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-background-112191.mp3" type="audio/mpeg">
+</audio><div class="page active" id="page1">
+<h1 id="typing"></h1>
+<p>Ye chhoti si website maine sirf tumhare liye banayi hai meri Wifu, meri Honey aur meri cute Koala 🐨</p>
+<button onclick="nextPage(2);confettiBlast();">Open Your Birthday Surprise</button>
+</div><div class="page" id="page2">
+<h1>Meri Honey ❤️</h1>
+<p>Aaj se 19 saal pehle duniya me ek bahut hi pyari ladki aayi thi.</p>
+<p>Aur aaj wo meri zindagi ki sabse special aur important person hai.</p>
+<button onclick="nextPage(3)">Next</button>
+</div><div class="page" id="page3">
+<h1>Meri Cute Koala 🐨</h1>
+<p>Tumhari smile meri duniya ko aur bhi beautiful bana deti hai.</p>
+<p>Chahe hum thode door ho, lekin tum hamesha mere dil me rehti ho.</p>
+<button onclick="nextPage(4)">Next</button>
+</div><div class="page" id="page4">
+<h1>Meri Wifu ❤️</h1>
+<p>Meri life me aane ke liye thank you.</p>
+<p>Tumne meri zindagi ko aur zyada khush aur beautiful bana diya.</p>
+<button onclick="nextPage(5)">Next</button>
+</div><div class="page" id="page5">
+<h1>Ek Promise 💌</h1>
+<p>Shayad aaj main tumhare paas nahi hu.</p>
+<p>Lekin ek din main tumhara birthday itna special banaunga ki tum kabhi bhool nahi paogi.</p>
+<button onclick="nextPage(6)">Next</button>
+</div><div class="page" id="page6">
+<h1>Happy 19th Birthday ❤️</h1>
+<p>Happy 19th Birthday meri Wifu, meri Honey, meri Koala.</p>
+<p>Main tumse bahut zyada pyaar karta hu, jitna shayad words me kabhi explain bhi na kar paun.</p>
+<img class="photo" src="https://i.imgur.com/2yaf2wb.png">
+<button onclick="nextPage(7)">Last Surprise</button>
+</div><div class="page" id="page7">
+<h1>Ek Sawal ❤️</h1>
+<p>Agar tum yaha tak aa gayi ho, to ek baat poochna chahta hu...</p>
+<h2>Will you stay with me forever meri Wifu? ❤️</h2>
+<p>Kyuki meri zindagi tumhare bina adhuri hai.</p>
+<div style="margin-top:30px">
+<button onclick="showSecret()">❤️ Tap for a secret message</button>
+<p id="secret" style="display:none;margin-top:20px;font-size:1.2em">Meri Wifu, agar tum ye message dekh rahi ho to bas ek baat yaad rakhna... main tumse bahut pyaar karta hu. Chahe life me kuch bhi ho jaye, main hamesha tumhare saath rehna chahta hu. Tum meri Honey ho, meri Koala ho, aur meri zindagi ki sabse beautiful wajah ho. ❤️</p>
+</div>
+</div><script>
+
+function nextPage(num){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('page'+num).classList.add('active');
+}
+
+/* typing animation */
+const text="Happy Birthday meri Wifu ❤️";
+let i=0;
+function type(){
+if(i<text.length){
+ document.getElementById("typing").innerHTML+=text.charAt(i);
+ i++;
+ setTimeout(type,80);
+}
+}
+type();
+
+/* falling hearts */
+function createHeart(){
+const heart=document.createElement('div');
+heart.classList.add('heart');
+heart.innerHTML='❤️';
+heart.style.left=Math.random()*100+'vw';
+heart.style.animationDuration=(Math.random()*3+3)+'s';
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove()},6000);
+}
+setInterval(createHeart,300);
+
+/* confetti */
+function confettiBlast(){
+for(let i=0;i<120;i++){
+const c=document.createElement('div');
+c.classList.add('confetti');
+c.style.left=Math.random()*100+'vw';
+c.style.background=`hsl(${Math.random()*360},100%,70%)`;
+document.body.appendChild(c);
+setTimeout(()=>{c.remove()},3000);
+}
+}
+
+/* tap hearts */
+function showSecret(){
+ const s=document.getElementById('secret');
+ s.style.display='block';
+}
+
+ document.addEventListener('click',function(e){
+for(let i=0;i<8;i++){
+const h=document.createElement('div');
+h.classList.add('explode');
+h.innerHTML='❤️';
+h.style.left=(e.clientX+(Math.random()*60-30))+'px';
+h.style.top=(e.clientY+(Math.random()*60-30))+'px';
+document.body.appendChild(h);
+setTimeout(()=>{h.remove()},1000);
+}
+});
+
+</script></body>
+</html>
